@@ -137,7 +137,7 @@ public abstract class ExifDescriptorBase<T>(T directory)
         if (resolution is null)
             return null;
         var unit = GetResolutionDescription();
-        return $"{resolution} dots per {unit?.ToLower() ?? "unit"}";
+        return $"{resolution} dots per {unit?.ToLowerInvariant() ?? "unit"}";
     }
 
     public string? GetXResolutionDescription()
@@ -146,7 +146,7 @@ public abstract class ExifDescriptorBase<T>(T directory)
         if (resolution is null)
             return null;
         var unit = GetResolutionDescription();
-        return $"{resolution} dots per {unit?.ToLower() ?? "unit"}";
+        return $"{resolution} dots per {unit?.ToLowerInvariant() ?? "unit"}";
     }
 
     public string? GetYCbCrPositioningDescription()
@@ -737,7 +737,7 @@ public abstract class ExifDescriptorBase<T>(T directory)
         if (!Directory.TryGetRational(TagFocalPlaneXResolution, out Rational value))
             return null;
         var unit = GetFocalPlaneResolutionUnitDescription();
-        return value.Reciprocal.ToSimpleString() + (unit is null ? string.Empty : " " + unit.ToLower());
+        return value.Reciprocal.ToSimpleString() + (unit is null ? string.Empty : " " + unit.ToLowerInvariant());
     }
 
     public string? GetFocalPlaneYResolutionDescription()
@@ -745,7 +745,7 @@ public abstract class ExifDescriptorBase<T>(T directory)
         if (!Directory.TryGetRational(TagFocalPlaneYResolution, out Rational value))
             return null;
         var unit = GetFocalPlaneResolutionUnitDescription();
-        return value.Reciprocal.ToSimpleString() + (unit is null ? string.Empty : " " + unit.ToLower());
+        return value.Reciprocal.ToSimpleString() + (unit is null ? string.Empty : " " + unit.ToLowerInvariant());
     }
 
     public string? GetFocalPlaneResolutionUnitDescription()

@@ -20,6 +20,17 @@ public sealed class ExifIfd0DescriptorTest
         Assert.Equal("72 dots per inch", descriptor.GetDescription(ExifDirectoryBase.TagXResolution));
     }
 
+    [Fact, UseCulture("tr-TR")]
+    public void XResolutionDescription_DoesNotDependOnCulture()
+    {
+        var directory = new ExifIfd0Directory();
+        directory.Set(ExifDirectoryBase.TagXResolution, new Rational(72, 1));
+        directory.Set(ExifDirectoryBase.TagResolutionUnit, 2);
+
+        // The lower case of 'I' is 'ı' in Turkish
+        Assert.Equal("72 dots per inch", directory.GetDescription(ExifDirectoryBase.TagXResolution));
+    }
+
     [Fact]
     public void YResolutionDescription()
     {

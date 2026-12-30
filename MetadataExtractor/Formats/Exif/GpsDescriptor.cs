@@ -146,7 +146,7 @@ public sealed class GpsDescriptor(GpsDirectory directory)
             return null;
 
         var unit = GetGpsDestinationReferenceDescription();
-        return string.Format("{0} {1}", value.ToDouble().ToString("0.##"), unit is null ? "unit" : unit.ToLower());
+        return string.Format("{0} {1}", value.ToDouble().ToString("0.##"), unit is null ? "unit" : unit.ToLowerInvariant());
     }
 
     public string? GetGpsDirectionDescription(int tagType)
@@ -201,7 +201,7 @@ public sealed class GpsDescriptor(GpsDirectory directory)
             return null;
 
         var unit = GetGpsSpeedRefDescription();
-        return string.Format("{0} {1}", value.ToDouble().ToString("0.##"), unit is null ? "unit" : unit.ToLower());
+        return string.Format("{0} {1}", value.ToDouble().ToString("0.##"), unit is null ? "unit" : unit.ToLowerInvariant());
     }
 
     public string? GetGpsMeasureModeDescription()
