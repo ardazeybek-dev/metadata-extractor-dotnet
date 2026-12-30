@@ -16,6 +16,11 @@ namespace MetadataExtractor.Formats.Wav;
 /// <author>Dmitry Shechtman</author>
 public sealed class WavFormatHandler : RiffChunkHandler<WavFormatDirectory>
 {
+    /// <summary>
+    /// WAVE_FORMAT_EXTENSIBLE. The extension of other formats, such as ADPCM and MP3, has a different layout.
+    /// </summary>
+    private const ushort ExtensibleFormat = 0xFFFE;
+
     public WavFormatHandler(List<Directory> directories)
         : base(directories)
     {
@@ -31,7 +36,8 @@ public sealed class WavFormatHandler : RiffChunkHandler<WavFormatDirectory>
 
     public static void Populate(WavFormatDirectory directory, SequentialReader reader, int chunkSize)
     {
-        directory.Set(TagFormat, reader.GetUInt16());
+        var format = reader.GetUInt16();
+        directory.Set(TagFormat, format);
         directory.Set(TagChannels, reader.GetUInt16());
         directory.Set(TagSamplesPerSec, reader.GetUInt32());
         directory.Set(TagBytesPerSec, reader.GetUInt32());
@@ -45,7 +51,7 @@ public sealed class WavFormatHandler : RiffChunkHandler<WavFormatDirectory>
             {
                 if (exSize > chunkSize - 16)
                     directory.AddError("Invalid chunk 'fmt ' extension size");
-                else
+                else if (format == ExtensibleFormat)
                     PopulateEx(directory, reader, exSize);
             }
         }
